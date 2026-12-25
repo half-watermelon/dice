@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>骰子桌 — 在线 3D 掷骰子，选骰子数量与面数，带投掷记录 | handybox.dev</title>
+    <meta
+      name="description"
+      content="骰子桌是一个免费的在线掷骰子工具：4–20 面自选，一次最多 24 颗，真实 3D 物理投掷后给出总点数和每一颗骰子的点数（由小到大排列），并保留投掷历史记录。纯前端运行，无需登录。"
+    />
+    <meta name="keywords" content="骰子,掷骰子,在线骰子,3D骰子,d20,dnd骰子,跑团骰子,骰子模拟器,骰子历史记录,自定义骰子面数" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0a2a20" />
+    <meta name="author" content="handybox.dev" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://handybox.dev/dice/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="handybox.dev" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:url" content="https://handybox.dev/dice/" />
+    <meta property="og:title" content="骰子桌 — 在线 3D 掷骰子，带投掷记录" />
+    <meta
+      property="og:description"
+      content="自选 4–20 面骰与颗数，真实 3D 物理掷骰，给出总点数和每颗点数（由小到大），并保留历史记录。"
+    />
+    <meta property="og:image" content="https://handybox.dev/dice/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="骰子桌：绿毡台面上散落的象牙色骰子与总点数" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="骰子桌 — 在线 3D 掷骰子，带投掷记录" />
+    <meta name="twitter:description" content="选 4–20 面骰与颗数，真实 3D 物理掷骰，给出总点数与每颗点数，保留历史记录。" />
+    <meta name="twitter:image" content="https://handybox.dev/dice/og-image.png" />
+
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./site.webmanifest" />
+
+    <script>
+      // Mirror the shared language preference onto <html lang> before the app boots (the app refines it).
+      (function () {
+        var l = null;
+        try { l = localStorage.getItem('hb:lang') || localStorage.getItem('dt:lang'); } catch (e) {}
+        if (l && l !== 'auto') { document.documentElement.lang = l; return; }
+        var pref = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+        l = String(pref).toLowerCase();
+        document.documentElement.lang = l.indexOf('zh') === 0 ? (/hant|tw|hk|mo/.test(l) ? 'zh-TW' : 'zh-CN') : l.split('-')[0];
+      })();
+    </script>
+
+    <script>
+      // Non-Chinese visitors: hide the zh-CN static poster copy (it stays in the
+      // DOM for crawlers and no-JS readers) and show a localized loading line
+      // until React has rendered. If the app never boots, the class is dropped
+      // after a few seconds and the static copy comes back.
+      (function () {
+        var l = document.documentElement.lang || 'zh-CN';
+        if (l === 'zh-CN') return;
+        var msg = {
+          'zh-TW': '正在擺好骰子桌…',
+          en: 'Setting up the Dice Table…',
+          ja: 'ダイス卓を準備しています…',
+          ko: '주사위 탁자를 준비하는 중…',
+          es: 'Preparando la Mesa de dados…',
+          fr: 'Préparation de la Table de dés…',
+          de: 'Würfeltisch wird vorbereitet…',
+          'pt-BR': 'Preparando a Mesa de dados…',
+          ru: 'Готовим стол для костей…'
+        }[l] || 'Loading…';
+        var root = document.documentElement;
+        root.classList.add('i18n-boot');
+        document.write(
+          '<style>' +
+          'html.i18n-boot #root{display:none}' +
+          'html.i18n-boot body::before{content:"' + msg + '";position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;background:#0a2a20;color:#f4e8cd;font:1.05rem system-ui,sans-serif}' +
+          '</style>'
+        );
+        setTimeout(function () { root.classList.remove('i18n-boot'); }, 8000);
+      })();
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "骰子桌",
+            "url": "https://handybox.dev/dice/",
+            "description": "在线 3D 掷骰子工具：可选 4–20 面骰子与数量（一次最多 24 颗），投掷后给出总点数与每颗点数，并保留历史记录。",
+            "applicationCategory": "GameApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "需要支持 WebGL 的现代浏览器；不支持时自动改用随机数模式",
+            "inLanguage": "zh-CN",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+            "publisher": { "@type": "Organization", "name": "handybox.dev", "url": "https://handybox.dev/" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "handybox.dev", "item": "https://handybox.dev/" },
+              { "@type": "ListItem", "position": 2, "name": "骰子桌", "item": "https://handybox.dev/dice/" }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "支持哪些骰子？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "4 到 20 面都能用：D4–D20 任意整数面数可以混合使用，一次最多 24 颗。D6 是圆点点数样式，其余显示数字。D4、D6、D8、D10、D12、D20 是经典多面体，其它面数按等立体角生成多面体。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "点数是怎么来的？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "点数来自 3D 骰子的物理模拟：骰子被抛起、撞到台边并互相碰撞，停稳后按朝上的面读数，总点数是所有骰子点数之和。如果浏览器不支持 WebGL 或开启了减少动态效果，会自动改用等概率随机数。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "投掷记录保存在哪里？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "记录只保存在浏览器的本地存储（localStorage）里，最多 200 条，不会上传到服务器；点清空或清除浏览器数据即可删除。"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <script type="module" crossorigin src="./assets/index-Df9jh0yq.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CPgfZTrH.css">
+  </head>
+  <body>
+    <div id="root">
+      <div
+        style="
+          font-family: Georgia, 'Songti SC', serif;
+          color: #f4e8cd;
+          background: #0a2a20;
+          min-height: 100vh;
+          padding: 48px 24px;
+          line-height: 1.7;
+        "
+      >
+        <p style="font-family: monospace; letter-spacing: 0.2em; text-transform: uppercase; font-size: 12px; color: #d8b26a">
+          handybox.dev · Dice Table
+        </p>
+        <h1 style="font-size: clamp(2.4rem, 6vw, 4.4rem); margin: 0 0 12px">骰子桌</h1>
+        <p style="max-width: 40em">
+          骰子桌是一个免费的在线掷骰子工具：4–20 面自选，一次最多 24 颗，一键掷出后给出
+          <strong>总点数</strong> 和 <strong>每一颗骰子的点数</strong>，并保留投掷历史记录。骰子用真实物理引擎在台面上翻滚、碰撞、停稳。
+        </p>
+        <p style="max-width: 40em">
+          正在加载 3D 骰子台……如果脚本没有运行，可以先看看下面的说明；启用 JavaScript 后即可投掷。
+        </p>
+
+        <h2>常见问题</h2>
+        <dl>
+          <dt>支持哪些骰子？</dt>
+          <dd>4 到 20 面都能用：D4–D20 任意整数面数可以混合使用，一次最多 24 颗；D6 是圆点点数样式，其余显示数字。</dd>
+          <dt>点数是怎么来的？</dt>
+          <dd>
+            点数来自 3D 骰子的物理模拟：骰子被抛起、撞到台边并互相碰撞，停稳后按朝上的面读数，总点数是各骰之和。不支持
+            WebGL 或开启了「减少动态效果」时，会自动改用等概率随机数。
+          </dd>
+          <dt>投掷记录保存在哪里？</dt>
+          <dd>只保存在浏览器的本地存储（localStorage）里，最多 200 条，不会上传到任何服务器。</dd>
+        </dl>
+
+        <p style="margin-top: 32px">
+          <a href="/" style="color: #d8b26a">handybox.dev</a> ·
+          <a href="/dev-tools" style="color: #d8b26a">趁手工具</a>
+        </p>
+      </div>
+    </div>
+    <noscript>
+      <p>骰子桌需要启用 JavaScript 才能投掷和记录；上面的文字说明了这个页面的功能。</p>
+    </noscript>
+  </body>
+</html>

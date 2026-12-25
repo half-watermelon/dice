@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="felt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b6a51"/>
+      <stop offset="1" stop-color="#08301f"/>
+    </linearGradient>
+    <linearGradient id="die" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbf3df"/>
+      <stop offset="1" stop-color="#e6d3ab"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#felt)"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#d8b26a" stroke-opacity="0.55" stroke-width="1.5"/>
+  <g transform="rotate(-9 32 33)">
+    <rect x="15" y="16" width="34" height="34" rx="7" fill="url(#die)"/>
+    <rect x="15" y="16" width="34" height="34" rx="7" fill="none" stroke="#241c12" stroke-opacity="0.2" stroke-width="1.5"/>
+    <g fill="#1b1a17">
+      <circle cx="23.5" cy="24.5" r="3.1"/>
+      <circle cx="40.5" cy="24.5" r="3.1"/>
+      <circle cx="32" cy="33" r="3.1"/>
+      <circle cx="23.5" cy="41.5" r="3.1"/>
+      <circle cx="40.5" cy="41.5" r="3.1"/>
+    </g>
+  </g>
+</svg>

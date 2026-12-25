@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>页面不存在 — 骰子桌</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #071e17;
+        color: #f4e8cd;
+        font-family: 'Songti SC', Georgia, serif;
+        text-align: center;
+        padding: 24px;
+      }
+      a {
+        color: #d8b26a;
+      }
+      p {
+        font-family: system-ui, sans-serif;
+        color: #d9cdb0;
+      }
+    </style>
+    <script>
+      // GitHub Pages serves this file for unknown paths. Send the visitor back
+      // to the dice table, keeping relative links working under <base>.
+      (function () {
+        var base = document.querySelector('base');
+        var href = base ? base.getAttribute('href') : './';
+        location.replace(href);
+      })();
+    </script>
+  </head>
+  <body>
+    <div>
+      <h1>404</h1>
+      <p>这一页不在台面上。<a href="./">回到骰子桌</a></p>
+    </div>
+  </body>
+</html>
